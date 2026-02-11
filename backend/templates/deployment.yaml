@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: pavan
+  # labels of deployment resource
+  labels:
+    app: backend
+    tier: backend
+    project: pavan
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backend
+      tier: backend
+      project: pavan
+  template:
+    metadata:
+      labels:
+        app: backend
+        tier: backend
+        project: pavan
+    spec:
+      containers:
+      - name: nginx
+        image: pavank9506/backend:{{ .Values.deployment.version }}
+        envFrom:
+        - configMapRef:
+            name: backend
